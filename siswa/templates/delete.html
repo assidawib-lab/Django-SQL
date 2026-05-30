@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Hapus Siswa{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+
+    <h1 class="text-2xl font-bold text-slate-900">
+        Hapus Siswa
+    </h1>
+
+    <p class="text-slate-600 mt-2">
+        Apakah Anda yakin ingin menghapus data siswa berikut?
+    </p>
+
+    <hr class="my-4">
+
+    <div class="space-y-3">
+        <div>
+            <span class="font-semibold">Nama:</span>
+            {{ siswa.nama }}
+        </div>
+
+        <div>
+            <span class="font-semibold">Umur:</span>
+            {{ siswa.umur }}
+        </div>
+
+        <div>
+            <span class="font-semibold">Tanggal Lahir:</span>
+            {{ siswa.tgl_lahir }}
+        </div>
+
+        <div>
+            <span class="font-semibold">Nilai Akhir:</span>
+            {{ siswa.nilai_akhir }}
+        </div>
+    </div>
+
+    <div class="mt-6 p-4 bg-red-50 border border-red-200 rounded-lg">
+        <p class="text-red-700 font-medium">
+            ⚠️ Data yang sudah dihapus tidak dapat dikembalikan.
+        </p>
+    </div>
+
+    <form method="POST" class="mt-6 flex gap-3">
+        {% csrf_token %}
+
+        <button
+            type="submit"
+            class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
+        >
+            Ya, Hapus
+        </button>
+
+        <a
+            href="{% url 'siswa_list' %}"
+            class="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200"
+        >
+            Batal
+        </a>
+    </form>
+
+</div>
+{% endblock %}
